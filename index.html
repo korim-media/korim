@@ -583,12 +583,13 @@ footer nav a:hover{text-decoration:underline}
 .gov-veil{position:absolute;inset:-6px;z-index:5;display:grid;place-items:center;padding:12px;border-radius:8px;
   background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 .gov-veil[hidden]{display:none!important}
-.rp-board.gov-open{min-height:420px}
-.gov-veil.gov-inline{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;margin:20px 0 28px}
-.gov-note{position:relative;max-width:560px;width:100%;background:#b3141b;color:#fff;border-radius:10px;padding:22px 24px 20px;
+.rp-board.gov-open{min-height:260px}
+.gov-note{position:fixed;z-index:2147483000;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);max-width:560px;width:calc(100% - 32px);background:#b3141b;color:#fff;border-radius:10px;padding:22px 24px 20px;
   box-shadow:0 14px 40px rgba(120,0,0,.35);display:grid;gap:10px}
 .gov-note b{font-size:clamp(20px,2.4vw,26px);font-weight:900;line-height:1.25;padding-inline-end:36px}
 .gov-note p{margin:0;font-size:16px;line-height:1.65;font-weight:600}
+.gov-note[hidden]{display:none!important}
+@media (max-width:760px){.gov-note{bottom:calc(76px + env(safe-area-inset-bottom,0px));padding:16px 18px 14px;gap:6px}.gov-note b{font-size:19px}.gov-note p{font-size:14px;line-height:1.5}.gov-go{padding:7px 12px}}
 .gov-x{position:absolute;top:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer}
 .gov-x:hover,.gov-x:focus-visible{background:#fff;color:#b3141b}
 .gov-go{justify-self:start;margin-top:4px;background:#fff;color:#b3141b;border:0;border-radius:6px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer}
@@ -12079,12 +12080,14 @@ document.addEventListener("click", function(e){
 })();
 </script>
 <script>
-(function(){var v=document.getElementById('govVeil');if(!v)return;var bd=v.parentNode;
+(function(){var v=document.getElementById('govVeil');if(!v)return;var bd=v.parentNode;var n=v.querySelector('.gov-note');
+document.body.appendChild(n);
 var seen=false;try{seen=sessionStorage.getItem('govNoteSeen')==='1'}catch(e){}
-if(getComputedStyle(bd).display==='none'){bd.parentNode.insertBefore(v,bd);v.classList.add('gov-inline')}
-if(seen){v.hidden=true}else{bd.classList.add('gov-open')}
-function close(){v.hidden=true;bd.classList.remove('gov-open');try{sessionStorage.setItem('govNoteSeen','1')}catch(e){}}
-document.getElementById('govX').addEventListener('click',close);document.getElementById('govGo').addEventListener('click',close);
-v.addEventListener('keydown',function(e){if(e.key==='Escape')close()});})();
+if(getComputedStyle(bd).display==='none'){v.hidden=true}
+if(seen){v.hidden=true;n.hidden=true}else{bd.classList.add('gov-open')}
+function close(){v.hidden=true;n.hidden=true;bd.classList.remove('gov-open');try{sessionStorage.setItem('govNoteSeen','1')}catch(e){}}
+document.getElementById('govX').addEventListener('click',close);
+document.getElementById('govGo').addEventListener('click',function(){close();var t=document.querySelector('.rp-board');if(t&&getComputedStyle(t).display!=='none')t.scrollIntoView({behavior:'smooth',block:'center'});else location.hash='#map'});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!n.hidden)close()});})();
 </script>
 </body></html>
