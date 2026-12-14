@@ -579,9 +579,19 @@ footer nav a:hover{text-decoration:underline}
 .wt-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 8px}
 .wt-links a{font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 .wt-src{font-size:12px;color:var(--muted);margin:0}
-.gov-note{margin:clamp(20px,3vw,32px) 0;padding:14px 18px;border:2px solid var(--accent);border-radius:6px;background:var(--tint);display:grid;gap:4px;max-width:80ch}
-.gov-note b{font-size:17px}
-.gov-note p{margin:0;font-size:15.5px;line-height:1.65}
+.rp-board{position:relative}
+.gov-veil{position:absolute;inset:-6px;z-index:5;display:grid;place-items:center;padding:12px;border-radius:8px;
+  background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.gov-veil[hidden]{display:none!important}
+.rp-board.gov-open{min-height:420px}
+.gov-veil.gov-inline{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;margin:20px 0 28px}
+.gov-note{position:relative;max-width:560px;width:100%;background:#b3141b;color:#fff;border-radius:10px;padding:22px 24px 20px;
+  box-shadow:0 14px 40px rgba(120,0,0,.35);display:grid;gap:10px}
+.gov-note b{font-size:clamp(20px,2.4vw,26px);font-weight:900;line-height:1.25;padding-inline-end:36px}
+.gov-note p{margin:0;font-size:16px;line-height:1.65;font-weight:600}
+.gov-x{position:absolute;top:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.gov-x:hover,.gov-x:focus-visible{background:#fff;color:#b3141b}
+.gov-go{justify-self:start;margin-top:4px;background:#fff;color:#b3141b;border:0;border-radius:6px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer}
 .col-card{margin-bottom:clamp(36px,5vw,56px);padding-bottom:clamp(36px,5vw,56px);border-bottom:1px solid var(--line)}
 .col-shots .col-wide{grid-column:1/-1}
 .col-tag{background:var(--accent);color:#fff;padding:1px 8px;border-radius:3px}
@@ -2246,11 +2256,16 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
         <figcaption>כותרת בדויה, להמחשה. לחצו על הקטע המושחר.</figcaption>
       </figure>
     </div>
-    <aside class="gov-note" role="note" aria-label="הערה על הממשלה החדשה">
-      <b>שימו לב: הוקמה ממשלה חדשה.</b>
-      <p>הנתונים באתר נאספו בספטמבר ובאוקטובר 2026, בתקופת הממשלה הקודמת בראשות בנימין נתניהו. "קואליציה" ו"אופוזיציה" מתייחסות כאן לחלוקה של אז: הליכוד ושותפיו בקואליציה, ומפלגות הממשלה הנוכחית באופוזיציה. נתונים חדשים, לפי החלוקה החדשה, יתפרסמו בקרוב. בינתיים אפשר לעיין בנתונים של התקופה הקודמת.</p>
-    </aside>
     <div class="rp-board">
+      <div class="gov-veil" id="govVeil" role="dialog" aria-labelledby="govH">
+        <div class="gov-note">
+          <button type="button" class="gov-x" id="govX" aria-label="סגירת ההודעה והצגת הנתונים">×</button>
+          <b id="govH">שימו לב: הוקמה ממשלה חדשה</b>
+          <p>הנתונים באתר נאספו בספטמבר ובאוקטובר 2026, בתקופת הממשלה הקודמת בראשות בנימין נתניהו. "קואליציה" ו"אופוזיציה" מתייחסות כאן לחלוקה של אז: הליכוד ושותפיו בקואליציה, ומפלגות הממשלה הנוכחית באופוזיציה.</p>
+          <p>נתונים חדשים, לפי החלוקה החדשה, יתפרסמו בקרוב. בינתיים אפשר לעיין בנתונים של התקופה הקודמת.</p>
+          <button type="button" class="gov-go" id="govGo">לנתונים של התקופה הקודמת</button>
+        </div>
+      </div>
       <div class="board" aria-label="ביקורת בפוסטים: על הקואליציה מול על האופוזיציה">
         <div class="board-head">
           <span>שלושה עמודים, חודש אחד: ביקורת בפוסטים</span>
@@ -12062,5 +12077,14 @@ document.addEventListener("click", function(e){
   document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !pan.hidden){ pan.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.focus(); } });
   apply();
 })();
+</script>
+<script>
+(function(){var v=document.getElementById('govVeil');if(!v)return;var bd=v.parentNode;
+var seen=false;try{seen=sessionStorage.getItem('govNoteSeen')==='1'}catch(e){}
+if(getComputedStyle(bd).display==='none'){bd.parentNode.insertBefore(v,bd);v.classList.add('gov-inline')}
+if(seen){v.hidden=true}else{bd.classList.add('gov-open')}
+function close(){v.hidden=true;bd.classList.remove('gov-open');try{sessionStorage.setItem('govNoteSeen','1')}catch(e){}}
+document.getElementById('govX').addEventListener('click',close);document.getElementById('govGo').addEventListener('click',close);
+v.addEventListener('keydown',function(e){if(e.key==='Escape')close()});})();
 </script>
 </body></html>
