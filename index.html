@@ -579,6 +579,9 @@ footer nav a:hover{text-decoration:underline}
 .wt-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 8px}
 .wt-links a{font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 .wt-src{font-size:12px;color:var(--muted);margin:0}
+.gov-note{margin:clamp(20px,3vw,32px) 0;padding:14px 18px;border:2px solid var(--accent);border-radius:6px;background:var(--tint);display:grid;gap:4px;max-width:80ch}
+.gov-note b{font-size:17px}
+.gov-note p{margin:0;font-size:15.5px;line-height:1.65}
 .col-card{margin-bottom:clamp(36px,5vw,56px);padding-bottom:clamp(36px,5vw,56px);border-bottom:1px solid var(--line)}
 .col-shots .col-wide{grid-column:1/-1}
 .col-tag{background:var(--accent);color:#fff;padding:1px 8px;border-radius:3px}
@@ -2170,6 +2173,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   <div class="ticker-view">
     <div class="ticker-track">
       <a href="#article-tv"><b>חדש</b> ארבעת ערוצי החדשות באינסטגרם: את מי ביקרו בספטמבר</a>
+      <a href="#top"><b>חשוב</b> ממשלה חדשה: הנתונים באתר הם מתקופת הממשלה הקודמת. נתונים חדשים בקרוב</a>
       <a href="#watch-walla-inquiry"><b>חדש</b> ועדת החקירה בוואלה וב־ynet: המחלוקת נעלמה, התשבחות נותרו</a>
       <a href="#col-ch13-protest">"מנסה להקטין אותה": הריאיון של חדשות 13 בהפגנת הימין</a>
       <a href="#watch"><b>חדש</b> ביקורת שוטפת: הבטחת התפילין של דרעי, ומי קיבל את הבמה</a>
@@ -2242,6 +2246,10 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
         <figcaption>כותרת בדויה, להמחשה. לחצו על הקטע המושחר.</figcaption>
       </figure>
     </div>
+    <aside class="gov-note" role="note" aria-label="הערה על הממשלה החדשה">
+      <b>שימו לב: הוקמה ממשלה חדשה.</b>
+      <p>הנתונים באתר נאספו בספטמבר ובאוקטובר 2026, בתקופת הממשלה הקודמת בראשות בנימין נתניהו. "קואליציה" ו"אופוזיציה" מתייחסות כאן לחלוקה של אז: הליכוד ושותפיו בקואליציה, ומפלגות הממשלה הנוכחית באופוזיציה. נתונים חדשים, לפי החלוקה החדשה, יתפרסמו בקרוב. בינתיים אפשר לעיין בנתונים של התקופה הקודמת.</p>
+    </aside>
     <div class="rp-board">
       <div class="board" aria-label="ביקורת בפוסטים: על הקואליציה מול על האופוזיציה">
         <div class="board-head">
@@ -2281,7 +2289,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
       <div class="sec-head">
         <span class="eyebrow">המפה</span>
         <h2 id="map-h">איפה נתפס כל כלי תקשורת</h2>
-        <p class="sec-intro">הציר מתאר את כיוון הנטייה בסיקור, מהאופוזיציה ועד הקואליציה הנוכחית. הוא מתאר מה מופיע בפיד, לא את זהות הכלי. בכלים שבדקנו בניתוח כמותי, המיקום מחושב מהספירה: ממוצע של מאזן הביקורת (את מי הפיד מבקר) ומאזן הבמה (למי הוא נותן במה). בשאר, המיקום הוא הערכה לפי מקורות פומביים. הרשימה מחולקת לפי המעמד הרשמי של כל כלי: מי מממן אותו ומי מפקח עליו. בכלים שבדקנו בניתוח כמותי, הסיווג מתאר נטייה בסיקור ("נטייה בסיקור לכיוון הקואליציה" או "לכיוון האופוזיציה") לפי הספירה, ולא זהות של הכלי, והשאר לפי מקורות פומביים.</p>
+        <p class="sec-intro">הציר מתאר את כיוון הנטייה בסיקור, מהאופוזיציה ועד הקואליציה, לפי החלוקה בתקופת הממשלה הקודמת. הוא מתאר מה מופיע בפיד, לא את זהות הכלי. בכלים שבדקנו בניתוח כמותי, המיקום מחושב מהספירה: ממוצע של מאזן הביקורת (את מי הפיד מבקר) ומאזן הבמה (למי הוא נותן במה). בשאר, המיקום הוא הערכה לפי מקורות פומביים. הרשימה מחולקת לפי המעמד הרשמי של כל כלי: מי מממן אותו ומי מפקח עליו. בכלים שבדקנו בניתוח כמותי, הסיווג מתאר נטייה בסיקור ("נטייה בסיקור לכיוון הקואליציה" או "לכיוון האופוזיציה") לפי הספירה, ולא זהות של הכלי, והשאר לפי מקורות פומביים.</p>
       </div>
 
       <div class="controls">
